@@ -940,7 +940,7 @@ function formatOrderMessageText(order, lang) {
 
   let message = isEn
     ? `*New Order Inquiry - FantastiClean Georgia*\n`
-    : `*ახალი შეკვეთა / შეთავაზების მოთხოვნა - ფანტასტიკლინ ჯორჯია*\n`;
+    : `*ახალი შეკვეთა / შეთავაზების მოთხოვნა - ფანტასტიქლინ ჯორჯია*\n`;
 
   if (order.quoteNumber) {
     message += `${isEn ? 'Order #' : 'შეკვეთა N'}: ${order.quoteNumber}\n`;
@@ -978,7 +978,7 @@ function formatOrderMessageText(order, lang) {
   message += `*${isEn ? 'Total Payable' : 'საბოლოო თანხა'}*: *${Number(order.finalTotal).toFixed(2)} ₾*\n`;
   if (client.notes) message += `\n${isEn ? 'Notes' : 'შენიშვნა'}: ${client.notes}\n`;
   if (isB2B) {
-    message += `${isEn ? 'FantastiClean Georgia — Official invoicing and VAT documentation.' : 'ფანტასტიკლინ ჯორჯია — ოფიციალური დოკუმენტბრუნვა და დღგ-ის ანგარიშ-ფაქტურა.'}\n`;
+    message += `${isEn ? 'FantastiClean Georgia — Official invoicing and VAT documentation.' : 'ფანტასტიქლინ ჯორჯია — ოფიციალური დოკუმენტბრუნვა და დღგ-ის ანგარიშ-ფაქტურა.'}\n`;
   }
   return message;
 }
@@ -1210,7 +1210,7 @@ function openPrintableOfferModal() {
         <div class="grid grid-cols-2 gap-8 pt-8">
           <div>
             <p class="text-xs font-bold text-slate-800 mb-1">${dict.signVendor}</p>
-            <p class="text-[11px] text-slate-500 mb-8">${isEn ? 'FantastiClean Georgia' : 'ფანტასტიკლინ ჯორჯია'}</p>
+            <p class="text-[11px] text-slate-500 mb-8">${isEn ? 'FantastiClean Georgia' : 'ფანტასტიქლინ ჯორჯია'}</p>
             <div class="border-b border-slate-400 w-48"></div>
             <p class="text-[10px] text-slate-400 mt-1">${isEn ? 'Seal & Authorized Signature' : 'ხელმოწერა & ბეჭედი'}</p>
           </div>
@@ -1224,7 +1224,7 @@ function openPrintableOfferModal() {
 
         <!-- Footer Stamp Note -->
         <div class="text-center pt-4 text-[10px] text-slate-400">
-          <p>${isEn ? 'FantastiClean Georgia' : 'ფანტასტიკლინ ჯორჯია'} • ${isEn ? 'Irina Enukidze Street 10, Tbilisi, Georgia' : 'ირინა ენუქიძის ქუჩა 10, თბილისი, საქართველო'} • ${isEn ? 'Tel' : 'ტელ'}: +995 579 843 322 • ${isEn ? 'Email' : 'ელ-ფოსტა'}: info@fantasticleangeo.com</p>
+          <p>${isEn ? 'FantastiClean Georgia' : 'ფანტასტიქლინ ჯორჯია'} • ${isEn ? 'Irina Enukidze Street 10, Tbilisi, Georgia' : 'ირინა ენუქიძის ქუჩა 10, თბილისი, საქართველო'} • ${isEn ? 'Tel' : 'ტელ'}: +995 579 843 322 • ${isEn ? 'Email' : 'ელ-ფოსტა'}: info@fantasticleangeo.com</p>
         </div>
       </div>
     </div>
@@ -1378,7 +1378,7 @@ function copyOrderToClipboard() {
   const isEn = state.lang === 'en';
   let text = isEn
     ? `FantastiClean Georgia - Order Summary (${state.quoteNumber})\n`
-    : `ფანტასტიკლინ ჯორჯია - შეკვეთის შეჯამება (${state.quoteNumber})\n`;
+    : `ფანტასტიქლინ ჯორჯია - შეკვეთის შეჯამება (${state.quoteNumber})\n`;
   if (state.clientType === 'b2b') {
     if (client.name) text += `${isEn ? 'Company' : 'კომპანია'}: ${client.name}\n`;
     if (client.taxId) text += `${isEn ? 'Tax ID' : 'ს/კ'}: ${client.taxId}\n`;
