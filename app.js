@@ -9,11 +9,7 @@ const state = {
   lang: (savedLang === 'en' || savedLang === 'ge') ? savedLang : 'ge',
   activeCategory: 'all',
   clientType: 'b2b', // 'retail' or 'b2b'
-  cart: [
-    { id: 'fc-roll-36-detailing', qty: 1 },
-    { id: 'fc-roll-75-green', qty: 2 },
-    { id: 'fc-roll-20-smooth', qty: 1 }
-  ],
+  cart: [],
   retailClientData: { name: '', taxId: '', person: '', phone: '', email: '', address: '', notes: '' },
   b2bClientData: {
     name: 'შპს "პრემიუმ ავტო გრუპი"',
@@ -25,6 +21,7 @@ const state = {
     notes: 'გთხოვთ მოგვაწოდოთ დღგ-ის ანგარიშ-ფაქტურა'
   },
   quoteNumber: 'FC-' + Math.floor(1000 + Math.random() * 9000),
+  activeOfferQuoteNumber: null,
   quoteDate: new Date().toLocaleDateString('ka-GE')
 };
 
@@ -36,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupCalculator();
   syncClientModeUI();
   updateCalculatorUI();
+  updateHistoryBadge();
   setupQuickChat();
   setupModals();
   setupContactForm();
@@ -66,6 +64,10 @@ function toggleLanguage() {
   renderProducts();
   syncClientModeUI();
   updateCalculatorUI();
+  const historyModal = document.getElementById('order-history-modal');
+  if (historyModal && !historyModal.classList.contains('hidden')) {
+    renderOrderHistoryList();
+  }
   showToast(state.lang === 'ge' ? 'ენა შეიცვალა: ქართული' : 'Language switched: English');
 }
 
@@ -133,8 +135,9 @@ function applyTranslations() {
     mobileLangLabel.textContent = state.lang === 'ge' ? 'EN' : 'ქართ';
   }
 
-  // Update Cart Count Badge
+  // Update Cart & History Badges
   updateCartBadge();
+  updateHistoryBadge();
 
   // Update calculator dropdown options
   const selector = document.getElementById('calc-add-product-select');
@@ -394,7 +397,7 @@ function renderProducts() {
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
             <div class="text-xs font-semibold text-sky-600 uppercase tracking-wider mb-1">
-              ${product.category === 'rolls' ? (isEn ? 'Microfiber Rolls' : 'მიკროფიბრის რულონი') :
+              ${product.category === 'rolls' ? (isEn ? 'Microfiber Rolls' : 'მიკროფიბრას რულონი') :
                 product.category === 'car' ? (isEn ? 'Car Detailing Line' : 'ავტო დითეილინგი') :
                 product.category === 'glass' ? (isEn ? 'Glass & Mirror' : 'მინა და სარკე') :
                 product.category === 'b2b' ? (isEn ? 'B2B Wholesale' : 'B2B საბითუმო') :
@@ -807,9 +810,230 @@ function updateCartBadge() {
 }
 
 // ==========================================
-// 4. One-Pager Commercial Offer Generator & Print
+// 4. Order History, Auto-Save & One-Pager Offer Generator
 // ==========================================
+const ORDER_HISTORY_KEY = 'fc_order_history';
+const MAX_ORDER_HISTORY = 20;
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+function getOrderHistory() {
+  try {
+    const raw = localStorage.getItem(ORDER_HISTORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveOrderHistory(history) {
+  try {
+    localStorage.setItem(ORDER_HISTORY_KEY, JSON.stringify(history.slice(0, MAX_ORDER_HISTORY)));
+  } catch (e) {
+    // Ignore storage quota errors cleanly
+  }
+}
+
+function generateUniqueQuoteNumber() {
+  const history = getOrderHistory();
+  let candidate;
+  let attempts = 0;
+  do {
+    candidate = 'FC-' + Math.floor(1000 + Math.random() * 9000);
+    attempts++;
+  } while (history.some(o => o.quoteNumber === candidate) && attempts < 20);
+  return candidate;
+}
+
+function updateHistoryBadge() {
+  const count = getOrderHistory().length;
+  const badge = document.getElementById('nav-history-count');
+  if (badge) {
+    badge.textContent = count;
+    badge.classList.toggle('hidden', count === 0);
+  }
+  const mobileBadge = document.getElementById('mobile-nav-history-count');
+  if (mobileBadge) {
+    mobileBadge.textContent = count;
+  }
+}
+
+function buildOrderSnapshot(quoteNum) {
+  const rawClient = getClientData();
+  const isB2B = state.clientType === 'b2b';
+  const client = isB2B
+    ? {
+        name: rawClient.name || '',
+        taxId: rawClient.taxId || '',
+        person: rawClient.person || '',
+        phone: rawClient.phone || '',
+        email: rawClient.email || '',
+        address: rawClient.address || '',
+        notes: rawClient.notes || ''
+      }
+    : {
+        person: rawClient.person || '',
+        phone: rawClient.phone || '',
+        email: rawClient.email || '',
+        address: rawClient.address || '',
+        notes: rawClient.notes || ''
+      };
+
+  let subtotal = 0;
+  let totalPieces = 0;
+  const items = [];
+
+  state.cart.forEach(item => {
+    const prod = productsData.find(p => p.id === item.id);
+    if (prod) {
+      const lineTotal = prod.price * item.qty;
+      subtotal += lineTotal;
+      totalPieces += item.qty;
+      items.push({
+        id: prod.id,
+        title_ge: prod.title_ge,
+        title_en: prod.title_en,
+        qty: item.qty,
+        unitPrice: Number(prod.price.toFixed(2)),
+        lineTotal: Number(lineTotal.toFixed(2))
+      });
+    }
+  });
+
+  const discountRate = getB2BDiscountRate(totalPieces);
+  const discountAmount = subtotal * discountRate;
+  const finalTotal = subtotal - discountAmount;
+
+  return {
+    quoteNumber: quoteNum,
+    date: new Date().toLocaleString('ka-GE', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    }),
+    createdAt: new Date().toISOString(),
+    clientType: state.clientType,
+    client,
+    items,
+    subtotal: Number(subtotal.toFixed(2)),
+    discountRate,
+    discountAmount: Number(discountAmount.toFixed(2)),
+    finalTotal: Number(finalTotal.toFixed(2))
+  };
+}
+
+function formatOrderMessageText(order, lang) {
+  const isEn = lang === 'en';
+  const client = order.client || {};
+  const isB2B = order.clientType === 'b2b';
+
+  let message = isEn
+    ? `*New Order Inquiry - FantastiClean Georgia*\n`
+    : `*ახალი შეკვეთა / შეთავაზების მოთხოვნა - ფანტასტიქლინ ჯორჯია*\n`;
+
+  if (order.quoteNumber) {
+    message += `${isEn ? 'Order #' : 'შეკვეთა N'}: ${order.quoteNumber}\n`;
+  }
+  if (order.date) {
+    message += `${isEn ? 'Date' : 'თარიღი'}: ${order.date}\n`;
+  }
+  message += `━━━━━━━━━━━━━━━━━━━━━\n`;
+
+  if (isB2B) {
+    if (client.name) message += `${isEn ? 'Company' : 'კომპანია'}: ${client.name}\n`;
+    if (client.taxId) message += `${isEn ? 'Tax ID' : 'ს/კ'}: ${client.taxId}\n`;
+    if (client.person) message += `${isEn ? 'Contact' : 'საკონტაქტო'}: ${client.person}\n`;
+  } else if (client.person) {
+    message += `${isEn ? 'Full Name' : 'სახელი და გვარი'}: ${client.person}\n`;
+  }
+
+  if (client.email) message += `${isEn ? 'Email' : 'ელ-ფოსტა'}: ${client.email}\n`;
+  if (client.phone) message += `${isEn ? 'Phone' : 'ტელეფონი'}: ${client.phone}\n`;
+  if (client.address) message += `${isEn ? 'Address' : 'მისამართი'}: ${client.address}\n`;
+  message += `━━━━━━━━━━━━━━━━━━━━━\n`;
+  message += `${isEn ? 'Items in Order' : 'შეკვეთის პროდუქტები'}:\n`;
+
+  (order.items || []).forEach((item, idx) => {
+    const title = isEn ? item.title_en : item.title_ge;
+    message += `${idx + 1}. ${title} x ${item.qty} ${isEn ? 'pcs' : 'ცალი'} = ${Number(item.lineTotal).toFixed(2)} ₾\n`;
+  });
+
+  message += `━━━━━━━━━━━━━━━━━━━━━\n`;
+  message += `${isEn ? 'Subtotal' : 'საწყისი ჯამი'}: ${Number(order.subtotal).toFixed(2)} ₾\n`;
+  if (order.discountAmount > 0) {
+    const pct = order.discountRate ? ` (-${(order.discountRate * 100).toFixed(0)}%)` : '';
+    message += `${isEn ? 'Wholesale Discount' : 'საბითუმო ფასდაკლება'}: -${Number(order.discountAmount).toFixed(2)} ₾${pct}\n`;
+  }
+  message += `*${isEn ? 'Total Payable' : 'საბოლოო თანხა'}*: *${Number(order.finalTotal).toFixed(2)} ₾*\n`;
+  if (client.notes) message += `\n${isEn ? 'Notes' : 'შენიშვნა'}: ${client.notes}\n`;
+  if (isB2B) {
+    message += `${isEn ? 'FantastiClean Georgia — Official invoicing and VAT documentation.' : 'ფანტასტიქლინ ჯორჯია — ოფიციალური დოკუმენტბრუნვა და დღგ-ის ანგარიშ-ფაქტურა.'}\n`;
+  }
+  return message;
+}
+
+function sendOrderToFormspree(order) {
+  const contactForm = document.getElementById('contact-form');
+  const endpoint = (contactForm && contactForm.getAttribute('action')) || 'https://formspree.io/f/YOUR_FORM_ID';
+
+  const formData = new FormData();
+  formData.append('_subject', `FantastiClean Order ${order.quoteNumber}`);
+  formData.append('quoteNumber', order.quoteNumber);
+  formData.append('date', order.date);
+  formData.append('clientType', order.clientType);
+  if (order.client.name) formData.append('company', order.client.name);
+  if (order.client.taxId) formData.append('taxId', order.client.taxId);
+  formData.append('name', order.client.person || order.client.name || '');
+  formData.append('phone', order.client.phone || '');
+  formData.append('email', order.client.email || '');
+  formData.append('address', order.client.address || '');
+  formData.append('subtotal', `${order.subtotal.toFixed(2)} GEL`);
+  formData.append('discountAmount', `${order.discountAmount.toFixed(2)} GEL`);
+  formData.append('finalTotal', `${order.finalTotal.toFixed(2)} GEL`);
+  formData.append('message', formatOrderMessageText(order, 'ge'));
+
+  fetch(endpoint, {
+    method: 'POST',
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  }).catch(() => {});
+}
+
+function persistAndDispatchOrder(order) {
+  if (!order.items || order.items.length === 0) return;
+
+  const history = getOrderHistory();
+  if (!history.some(o => o.quoteNumber === order.quoteNumber)) {
+    history.unshift(order);
+    saveOrderHistory(history);
+    updateHistoryBadge();
+    showToast(translations[state.lang].orderHistory.savedToast);
+    sendOrderToFormspree(order);
+    state.quoteNumber = generateUniqueQuoteNumber();
+  }
+}
+
+function ensureCartNotEmpty() {
+  if (state.cart.length === 0) {
+    showToast(translations[state.lang].calculator.emptyCartWarning);
+    return false;
+  }
+  return true;
+}
+
 function openPrintableOfferModal() {
+  if (!ensureCartNotEmpty()) return;
   const modal = document.getElementById('printable-offer-modal');
   const container = document.getElementById('printable-offer-doc');
   if (!modal || !container) return;
@@ -817,22 +1041,11 @@ function openPrintableOfferModal() {
   const isEn = state.lang === 'en';
   const client = getClientData();
   const dict = translations[state.lang].offerDoc;
+  const activeQuoteNumber = state.quoteNumber;
+  state.activeOfferQuoteNumber = activeQuoteNumber;
 
-  // Calculate numbers
-  let subtotal = 0;
-  let totalPieces = 0;
-  state.cart.forEach(item => {
-    const prod = productsData.find(p => p.id === item.id);
-    if (prod) {
-      subtotal += prod.price * item.qty;
-      totalPieces += item.qty;
-    }
-  });
-
-  const discountRate = getB2BDiscountRate(totalPieces);
-
-  const discountAmount = subtotal * discountRate;
-  const finalTotal = subtotal - discountAmount;
+  const orderSnapshot = buildOrderSnapshot(activeQuoteNumber);
+  const { subtotal, discountRate, discountAmount, finalTotal } = orderSnapshot;
   const vatAmount = finalTotal * (18 / 118);
 
   const validityDate = new Date();
@@ -843,13 +1056,17 @@ function openPrintableOfferModal() {
     <div class="relative bg-white p-6 sm:p-10 rounded-2xl max-w-4xl mx-auto text-slate-800 shadow-2xl border border-slate-200">
       
       <!-- Top Action Bar (sticky & hidden on print) -->
-      <div class="no-print sticky top-0 z-20 bg-white flex items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200">
+      <div class="no-print sticky top-0 z-20 bg-white flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200">
         <div class="flex items-center gap-2">
           <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
           <span class="text-sm font-bold text-slate-800">${dict.docTitle}</span>
         </div>
-        <div class="flex items-center gap-2.5">
-          <button type="button" onclick="window.print()" class="py-2.5 px-5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-2 transition-all">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="sendOrderToWhatsApp()" class="py-2.5 px-4 sm:px-5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-2 transition-all cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>${dict.whatsappBtn}</span>
+          </button>
+          <button type="button" onclick="window.print()" class="py-2.5 px-4 sm:px-5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-2 transition-all cursor-pointer">
             <i class="fa-solid fa-print"></i>
             <span>${dict.printBtn}</span>
           </button>
@@ -873,7 +1090,7 @@ function openPrintableOfferModal() {
             ${isEn ? 'OFFICIAL QUOTATION' : 'ოფიციალური შეთავაზება'}
           </span>
           <div class="text-xs text-slate-600 space-y-0.5">
-            <p><span class="font-bold">${dict.offerNo}</span> <span class="text-sky-700 font-mono font-bold">${state.quoteNumber}</span></p>
+            <p><span class="font-bold">${dict.offerNo}</span> <span class="text-sky-700 font-mono font-bold">${activeQuoteNumber}</span></p>
             <p><span class="font-bold">${dict.date}</span> ${state.quoteDate}</p>
             <p><span class="font-bold">${dict.validUntil}</span> ${validityDate.toLocaleDateString(isEn ? 'en-US' : 'ka-GE')}</p>
           </div>
@@ -993,7 +1210,7 @@ function openPrintableOfferModal() {
         <div class="grid grid-cols-2 gap-8 pt-8">
           <div>
             <p class="text-xs font-bold text-slate-800 mb-1">${dict.signVendor}</p>
-            <p class="text-[11px] text-slate-500 mb-8">${isEn ? 'FantastiClean Georgia' : 'ფანტასტიკლინ ჯორჯია'}</p>
+            <p class="text-[11px] text-slate-500 mb-8">${isEn ? 'FantastiClean Georgia' : 'ფანტასტიქლინ ჯორჯია'}</p>
             <div class="border-b border-slate-400 w-48"></div>
             <p class="text-[10px] text-slate-400 mt-1">${isEn ? 'Seal & Authorized Signature' : 'ხელმოწერა & ბეჭედი'}</p>
           </div>
@@ -1007,7 +1224,7 @@ function openPrintableOfferModal() {
 
         <!-- Footer Stamp Note -->
         <div class="text-center pt-4 text-[10px] text-slate-400">
-          <p>${isEn ? 'FantastiClean Georgia' : 'ფანტასტიკლინ ჯორჯია'} • ${isEn ? 'Irina Enukidze Street 10, Tbilisi, Georgia' : 'ირინა ენუქიძის ქუჩა 10, თბილისი, საქართველო'} • ${isEn ? 'Tel' : 'ტელ'}: +995 579 843 322 • ${isEn ? 'Email' : 'ელ-ფოსტა'}: info@fantasticleangeo.com</p>
+          <p>${isEn ? 'FantastiClean Georgia' : 'ფანტასტიქლინ ჯორჯია'} • ${isEn ? 'Irina Enukidze Street 10, Tbilisi, Georgia' : 'ირინა ენუქიძის ქუჩა 10, თბილისი, საქართველო'} • ${isEn ? 'Tel' : 'ტელ'}: +995 579 843 322 • ${isEn ? 'Email' : 'ელ-ფოსტა'}: info@fantasticleangeo.com</p>
         </div>
       </div>
     </div>
@@ -1016,6 +1233,9 @@ function openPrintableOfferModal() {
   modal.classList.remove('hidden');
   modal.classList.add('active', 'flex');
   document.body.style.overflow = 'hidden';
+
+  // Auto-save order to history and dispatch background notification
+  persistAndDispatchOrder(orderSnapshot);
 }
 
 function closePrintableOfferModal() {
@@ -1024,62 +1244,133 @@ function closePrintableOfferModal() {
     modal.classList.add('hidden');
     modal.classList.remove('active', 'flex');
     document.body.style.overflow = '';
+    state.activeOfferQuoteNumber = null;
   }
 }
 
 // ==========================================
-// 5. WhatsApp & Quick Share Integration
+// 5. WhatsApp, Quick Share & Order History
 // ==========================================
 function sendOrderToWhatsApp() {
-  const client = getClientData();
-  const isEn = state.lang === 'en';
-  let message = isEn
-    ? `*New Order Inquiry - FantastiClean Georgia*\n`
-    : `*ახალი შეკვეთა / შეთავაზების მოთხოვნა - ფანტასტიკლინ ჯორჯია*\n`;
-
-  message += `━━━━━━━━━━━━━━━━━━━━━\n`;
-  if (state.clientType === 'b2b') {
-    if (client.name) message += `${isEn ? 'Company' : 'კომპანია'}: ${client.name}\n`;
-    if (client.taxId) message += `${isEn ? 'Tax ID' : 'ს/კ'}: ${client.taxId}\n`;
-  } else if (client.person) message += `${isEn ? 'Full Name' : 'სახელი და გვარი'}: ${client.person}\n`;
-  if (state.clientType === 'b2b' && client.person) message += `${isEn ? 'Contact' : 'საკონტაქტო'}: ${client.person}\n`;
-  if (client.email) message += `${isEn ? 'Email' : 'ელ-ფოსტა'}: ${client.email}\n`;
-  if (client.phone) message += `${isEn ? 'Phone' : 'ტელეფონი'}: ${client.phone}\n`;
-  if (client.address) message += `${isEn ? 'Address' : 'მისამართი'}: ${client.address}\n`;
-  message += `━━━━━━━━━━━━━━━━━━━━━\n`;
-  message += `${isEn ? 'Items in Order' : 'შეკვეთის პროდუქტები'}:\n`;
-
-  let subtotal = 0;
-  let totalPieces = 0;
-
-  state.cart.forEach((item, idx) => {
-    const prod = productsData.find(p => p.id === item.id);
-    if (prod) {
-      const title = isEn ? prod.title_en : prod.title_ge;
-      const line = prod.price * item.qty;
-      subtotal += line;
-      totalPieces += item.qty;
-      message += `${idx + 1}. ${title} x ${item.qty} ${isEn ? 'pcs' : 'ცალი'} = ${line.toFixed(2)} ₾\n`;
-    }
-  });
-
-  const discountRate = getB2BDiscountRate(totalPieces);
-
-  const discountAmount = subtotal * discountRate;
-  const finalTotal = subtotal - discountAmount;
-
-  message += `━━━━━━━━━━━━━━━━━━━━━\n`;
-  message += `${isEn ? 'Subtotal' : 'საწყისი ჯამი'}: ${subtotal.toFixed(2)} ₾\n`;
-  if (discountRate > 0) {
-    message += `${isEn ? 'Wholesale Discount' : 'საბითუმო ფასდაკლება'}: -${discountAmount.toFixed(2)} ₾ (-${(discountRate * 100).toFixed(0)}%)\n`;
-  }
-  message += `*${isEn ? 'Total Payable' : 'საბოლოო თანხა'}*: *${finalTotal.toFixed(2)} ₾*\n`;
-  if (client.notes) message += `\n${isEn ? 'Notes' : 'შენიშვნა'}: ${client.notes}\n`;
-  if (state.clientType === 'b2b') message += `${isEn ? 'FantastiClean Georgia — Official invoicing and VAT documentation.' : 'ფანტასტიკლინ ჯორჯია — ოფიციალური დოკუმენტბრუნვა და დღგ-ის ანგარიშ-ფაქტურა.'}\n`;
-
+  if (!ensureCartNotEmpty()) return;
+  const quoteNum = state.activeOfferQuoteNumber || state.quoteNumber;
+  const order = buildOrderSnapshot(quoteNum);
+  const message = formatOrderMessageText(order, state.lang);
   const phone = '995579843322';
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   window.open(url, '_blank');
+}
+
+function resendOrderFromHistory(quoteNumber) {
+  const history = getOrderHistory();
+  const order = history.find(o => o.quoteNumber === quoteNumber);
+  if (!order) return;
+  const message = formatOrderMessageText(order, state.lang);
+  const phone = '995579843322';
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
+
+function deleteOrderFromHistory(quoteNumber) {
+  const updated = getOrderHistory().filter(o => o.quoteNumber !== quoteNumber);
+  saveOrderHistory(updated);
+  updateHistoryBadge();
+  renderOrderHistoryList();
+  showToast(translations[state.lang].orderHistory.deletedToast);
+}
+
+function openOrderHistoryModal() {
+  const modal = document.getElementById('order-history-modal');
+  if (!modal) return;
+  renderOrderHistoryList();
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOrderHistoryModal() {
+  const modal = document.getElementById('order-history-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+}
+
+function renderOrderHistoryList() {
+  const container = document.getElementById('order-history-list');
+  if (!container) return;
+
+  const isEn = state.lang === 'en';
+  const dict = translations[state.lang].orderHistory;
+  const history = getOrderHistory();
+
+  if (history.length === 0) {
+    container.innerHTML = `
+      <div class="py-12 px-4 text-center text-slate-400">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-300">
+          <i class="fa-solid fa-clock-rotate-left text-2xl"></i>
+        </div>
+        <p class="text-sm font-semibold text-slate-500">${dict.emptyTitle}</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = history.map(order => {
+    const isB2B = order.clientType === 'b2b';
+    const badgeLabel = isB2B ? dict.b2bBadge : dict.retailBadge;
+    const badgeClass = isB2B ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700';
+    const client = order.client || {};
+    const clientPrimary = isB2B ? (client.name || client.person || '') : (client.person || '');
+    const clientMeta = [clientPrimary, client.phone, client.address].filter(Boolean).map(escapeHtml).join(' • ');
+
+    return `
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-3 hover:border-sky-200 transition-colors">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-extrabold">${escapeHtml(order.quoteNumber)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-500">
+            <i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(order.date)}
+          </span>
+        </div>
+
+        ${clientMeta ? `<p class="text-xs font-semibold text-slate-700 truncate">${clientMeta}</p>` : ''}
+
+        <ul class="space-y-1 bg-white rounded-xl p-3 border border-slate-100 text-xs">
+          ${(order.items || []).map(item => `
+            <li class="flex items-center justify-between gap-2 text-slate-700">
+              <span class="truncate"><span class="font-bold text-slate-900">${item.qty}x</span> ${escapeHtml(isEn ? item.title_en : item.title_ge)}</span>
+              <span class="font-bold text-slate-900 shrink-0">${Number(item.lineTotal).toFixed(2)} ₾</span>
+            </li>
+          `).join('')}
+        </ul>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <div class="text-xs">
+            ${order.discountAmount > 0 ? `
+              <span class="text-emerald-600 font-semibold block text-[11px]">${dict.discountLabel} -${Number(order.discountAmount).toFixed(2)} ₾</span>
+            ` : ''}
+            <span class="text-slate-500">${dict.totalLabel}</span>
+            <span class="text-base font-black text-slate-900 ml-1">${Number(order.finalTotal).toFixed(2)} ₾</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="resendOrderFromHistory('${escapeHtml(order.quoteNumber)}')" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>${dict.resendWhatsApp}</span>
+            </button>
+            <button type="button" onclick="deleteOrderFromHistory('${escapeHtml(order.quoteNumber)}')" class="py-2 px-3 rounded-xl bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 hover:border-red-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>${dict.deleteBtn}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function copyOrderToClipboard() {
@@ -1087,7 +1378,7 @@ function copyOrderToClipboard() {
   const isEn = state.lang === 'en';
   let text = isEn
     ? `FantastiClean Georgia - Order Summary (${state.quoteNumber})\n`
-    : `ფანტასტიკლინ ჯორჯია - შეკვეთის შეჯამება (${state.quoteNumber})\n`;
+    : `ფანტასტიქლინ ჯორჯია - შეკვეთის შეჯამება (${state.quoteNumber})\n`;
   if (state.clientType === 'b2b') {
     if (client.name) text += `${isEn ? 'Company' : 'კომპანია'}: ${client.name}\n`;
     if (client.taxId) text += `${isEn ? 'Tax ID' : 'ს/კ'}: ${client.taxId}\n`;
@@ -1289,6 +1580,10 @@ function setupModals() {
     if (e.target === flyerModal) {
       closeFlyerModal();
     }
+    const historyModal = document.getElementById('order-history-modal');
+    if (e.target === historyModal) {
+      closeOrderHistoryModal();
+    }
   });
 
   // Close open modals on Escape key press
@@ -1297,6 +1592,7 @@ function setupModals() {
       closePrintableOfferModal();
       closeProductQuickView();
       closeFlyerModal();
+      closeOrderHistoryModal();
     }
   });
 }

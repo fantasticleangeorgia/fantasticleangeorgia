@@ -6,8 +6,8 @@
 const translations = {
   ge: {
     meta: {
-      title: "ფანტასტიკლინ ჯორჯია | ეკომეგობრული მიკროფიბრის რულონები და ტილოები",
-      description: "ფანტასტიკლინ ჯორჯია - პრემიუმ ხარისხის ეკომეგობრული მიკროფიბრის რულონები, საოჯახო და ავტო მოვლის ტილოები, და B2B კომერციული შეთავაზებები."
+      title: "ფანტასტიქლინ ჯორჯია | ეკომეგობრული მიკროფიბრას რულონები და ტილოები",
+      description: "ფანტასტიქლინ ჯორჯია - პრემიუმ ხარისხის ეკომეგობრული მიკროფიბრას რულონები, საოჯახო და ავტო მოვლის ტილოები, და B2B კომერციული შეთავაზებები."
     },
     brand: {
       logoMain: 'Fantasti<span class="text-sky-600">Clean</span>',
@@ -23,6 +23,7 @@ const translations = {
       contact: "კონტაქტი",
       orderWoltGlovo: "Wolt / Glovo მიტანა",
       cartQuote: "შეკვეთა / შეთავაზება",
+      orderHistory: "ჩემი შეკვეთები",
       requestQuote: "კომერციული შეთავაზება",
       langSwitch: "EN"
     },
@@ -34,8 +35,8 @@ const translations = {
     // Hero Section
     hero: {
       badge: "პრემიუმ ხაზის მიკროფიბრა • ეკომეგობრული",
-      headline: "ფანტასტიკლინის პრემიუმ მიკროფიბრის ხაზი",
-      subheadline: "დაემშვიდობეთ ქიმიურ საწმენდებსა და ერთჯერად ქაღალდის ხელსახოცებს. ფანტასტიკლინ ჯორჯია გთავაზობთ მრავალფუნქციურ მიკროფიბრის რულონებს (15-დან 75 ნაჭრამდე) და საოჯახო თუ ავტო მოვლის ტილოებს.",
+      headline: "FantastiClean-ის პრემიუმ მიკროფიბრას ხაზი",
+      subheadline: "დაემშვიდობეთ ქიმიურ საწმენდებსა და ერთჯერად ქაღალდის ხელსახოცებს. ფანტასტიქლინ ჯორჯია გთავაზობთ მრავალფუნქციურ მიკროფიბრას რულონებს (15-დან 75 ნაჭრამდე) და საოჯახო თუ ავტო მოვლის ტილოებს.",
       ctaProducts: "პროდუქციის ნახვა",
       ctaWoltGlovo: "ხელმისაწვდომია Wolt / Glovo-ზე",
       ctaB2B: "B2B შეთავაზების გენერატორი"
@@ -44,7 +45,7 @@ const translations = {
       flagshipBadge: "ოფიციალური ფლაგმანი",
       detailingBadge: "ავტო დითეილინგი",
       packRange: "15 - 75 ცალი",
-      title: "მრავალფუნქციური მიკროფიბრის რულონები",
+      title: "მრავალფუნქციური მიკროფიბრას რულონები",
       subtitle: "15-დან 75 ნაჭრამდე • 50–100+ რეცხვა (მოდელის მიხედვით)",
       lengthVal: "4.5 - 22.5 მ",
       lengthLabel: "სიგრძე",
@@ -59,7 +60,7 @@ const translations = {
     // Category Tabs
     categories: {
       all: "ყველა პროდუქტი",
-      rolls: "მიკროფიბრის რულონები",
+      rolls: "მიკროფიბრას რულონები",
       newBadge: "ახალი",
       car: "ავტო დითეილინგი",
       home: "სახლი და სამზარეულო",
@@ -68,9 +69,9 @@ const translations = {
     },
     // Product Catalog
     catalog: {
-      eyebrow: "ფანტასტიკლინ ჯორჯიას პროდუქცია",
+      eyebrow: "ფანტასტიქლინ ჯორჯიას პროდუქცია",
       title: "პროდუქციის კატალოგი & ფასები",
-      subtitle: "ფანტასტიკლინ ჯორჯიას ოფიციალური მრავალფუნქციური რულონები (15-დან 75 ნაჭრამდე) და პრემიუმ მიკროფიბრა",
+      subtitle: "ფანტასტიქლინ ჯორჯიას ოფიციალური მრავალფუნქციური რულონები (15-დან 75 ნაჭრამდე) და პრემიუმ მიკროფიბრა",
       currency: "₾",
       inStock: "მარაგშია",
       addToQuote: "დამატება შეკვეთაში",
@@ -86,9 +87,9 @@ const translations = {
     },
     // Brand Benefits (USPs)
     benefits: {
-      eyebrow: "ფანტასტიკლინ ჯორჯიას უპირატესობები",
-      title: "რატომ ირჩევენ ფანტასტიკლინ ჯორჯიას?",
-      subtitle: "ჩვენი მიკროფიბრის ტექნოლოგია აერთიანებს მაქსიმალურ ეფექტურობას, ეკოლოგიურობასა და ეკონომიურობას",
+      eyebrow: "ფანტასტიქლინ ჯორჯიას უპირატესობები",
+      title: "რატომ ირჩევენ ფანტასტიქლინ ჯორჯიას?",
+      subtitle: "ჩვენი მიკროფიბრას ტექნოლოგია აერთიანებს მაქსიმალურ ეფექტურობას, ეკოლოგიურობასა და ეკონომიურობას",
       usp1Title: "100% ეკომეგობრული",
       usp1Desc: "სისუფთავე აგრესიული ქიმიკატების გარეშე. ეფექტურად აშორებს მტვერს, ცხიმსა და ჭუჭყს მხოლოდ წყლის გამოყენებით.",
       usp1Tag: "წმენდა მხოლოდ წყლით",
@@ -139,8 +140,8 @@ const translations = {
       notesPlh: "სასურველი მიწოდების დრო, შეფუთვის ტიპი და ა.შ.",
       retailNotesPlh: "სასურველი მიწოდების დრო, სადარბაზო / სართული...",
       selectedItems: "შერჩეული პროდუქტები",
-      recommendedSetNote: "ეს არის რეკომენდებული ნაკრები — შეგიძლიათ შეცვალოთ რაოდენობა, წაშალოთ ან დაამატოთ სასურველი პროდუქტი.",
       emptyCart: "ჯერ არაფერი გაქვთ დამატებული. აირჩიეთ პროდუქტები კატალოგიდან ან ქვემოთ მოცემული სიიდან.",
+      emptyCartWarning: "გთხოვთ, ჯერ დაამატოთ პროდუქტი კალათაში",
       thItem: "პროდუქტი",
       thSpecs: "სპეციფიკაცია",
       thPrice: "ერთ. ფასი",
@@ -160,7 +161,7 @@ const translations = {
       sendWhatsAppBtn: "შეკვეთის გაგზავნა WhatsApp-ზე",
       copySummaryBtn: "მონაცემების კოპირება",
       copiedNotice: "შეკვეთის დეტალები დაკოპირდა ბუფერში!",
-      officialBillingNote: "ფანტასტიკლინ ჯორჯია — ოფიციალური დოკუმენტბრუნვა და დღგ-ის ანგარიშ-ფაქტურა."
+      officialBillingNote: "ფანტასტიქლინ ჯორჯია — ოფიციალური დოკუმენტბრუნვა და დღგ-ის ანგარიშ-ფაქტურა."
     },
     // One-Pager Printable Commercial Offer Modal
     offerDoc: {
@@ -170,7 +171,7 @@ const translations = {
       date: "თარიღი:",
       validUntil: "მოქმედების ვადა:",
       vendorTitle: "მიმწოდებელი:",
-      vendorCompany: "ფანტასტიკლინ ჯორჯია",
+      vendorCompany: "ფანტასტიქლინ ჯორჯია",
       vendorTaxId: "მიწოდება: მთელი საქართველოს მასშტაბით",
       vendorAddress: "მისამართი: ირინა ენუქიძის ქუჩა 10, თბილისი, საქართველო",
       vendorPhone: "ტელ: +995 579 843 322",
@@ -202,11 +203,27 @@ const translations = {
       signVendor: "მიმწოდებელი / უფლებამოსილი პირი:",
       signBuyer: "დამკვეთი / ხელმოწერა & ბეჭედი:",
       printBtn: "ბეჭდვა / PDF შენახვა",
+      whatsappBtn: "WhatsApp-ზე გაგზავნა",
+      closeBtn: "დახურვა"
+    },
+    // Order History Modal
+    orderHistory: {
+      modalTitle: "შეკვეთების ისტორია",
+      modalSubtitle: "შენახული შეკვეთები და კომერციული შეთავაზებები",
+      emptyTitle: "შეკვეთების ისტორია ცარიელია.",
+      savedToast: "შეკვეთა შენახულია ისტორიაში",
+      deletedToast: "შეკვეთა წაიშალა ისტორიიდან",
+      resendWhatsApp: "WhatsApp-ზე ხელახლა გაგზავნა",
+      deleteBtn: "წაშლა",
+      totalLabel: "ჯამური თანხა:",
+      discountLabel: "ფასდაკლება:",
+      retailBadge: "საცალო",
+      b2bBadge: "B2B",
       closeBtn: "დახურვა"
     },
     // Flyer Modal
     flyerModal: {
-      title: "ფანტასტიკლინ ჯორჯია — ოფიციალური პრაის-ლისტი",
+      title: "ფანტასტიქლინ ჯორჯია — ოფიციალური პრაის-ლისტი",
       badge: "ბლექ ფრაიდეი",
       subtitle: "მრავალფუნქციური რულონების ინფორმაცია და სპეციალური ფასები",
       download: "ფაილის ჩამოტვირთვა",
@@ -215,7 +232,7 @@ const translations = {
     // Floating Chat Widget
     chatWidget: {
       badge: "● ონლაინ",
-      header: "ფანტასტიკლინ კონსულტაცია",
+      header: "ფანტასტიქლინ კონსულტაცია",
       greeting: "გამარჯობა! რით შეგვიძლია დაგეხმაროთ? დაგვიკავშირდით სასურველ არხში:",
       whatsappBtn: "WhatsApp ჩატი (+995 579 843 322)",
       messengerBtn: "Facebook გვერდი / Messenger",
@@ -223,7 +240,7 @@ const translations = {
       tiktokBtn: "TikTok (@fantasticleangeo)",
       phoneBtn: "პირდაპირი ზარი (+995 579 843 322)",
       b2bConsult: "B2B კორპორატიული შეკითხვა",
-      toggleTitle: "ფანტასტიკლინ ჯორჯია — სწრაფი ჩატი"
+      toggleTitle: "ფანტასტიქლინ ჯორჯია — სწრაფი ჩატი"
     },
     // Contact & Footer
     contact: {
@@ -255,15 +272,15 @@ const translations = {
       formError: "შეტყობინების გაგზავნა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან ან დაგვიკავშირდეთ ტელეფონით."
     },
     footer: {
-      about: "ფანტასტიკლინ ჯორჯია — ეკომეგობრული მიკროფიბრის რულონებისა და ტილოების ბრენდი საქართველოში. იდეალური სისუფთავე ქიმიის გარეშე.",
-      companyLegal: "ფანტასტიკლინ ჯორჯია • თბილისი, საქართველო",
+      about: "ფანტასტიქლინ ჯორჯია — ეკომეგობრული მიკროფიბრას რულონებისა და ტილოების ბრენდი საქართველოში. იდეალური სისუფთავე ქიმიის გარეშე. ოფიციალური ავტორიზებული და ექსკლუზიური დისტრიბუტორი. FantastiClean & FantastiCar.",
+      companyLegal: "ფანტასტიქლინ ჯორჯია • თბილისი, საქართველო",
       quickLinks: "სწრაფი ბმულები",
       legal: "სამართლებრივი ინფორმაცია",
       terms: "წესები და პირობები",
       privacy: "კონფიდენციალურობა",
       deliveryTerms: "მიწოდებისა და დაბრუნების წესი",
-      copyright: "© 2026 ფანტასტიკლინ ჯორჯია. ყველა უფლება დაცულია.",
-      tagline: "ეკომეგობრული მიკროფიბრის რულონები და ტილოები • თბილისი, საქართველო"
+      copyright: "© 2026 ფანტასტიქლინ ჯორჯია. ყველა უფლება დაცულია.",
+      tagline: "ეკომეგობრული მიკროფიბრას რულონები და ტილოები • თბილისი, საქართველო"
     }
   },
 
@@ -286,6 +303,7 @@ const translations = {
       contact: "Contact",
       orderWoltGlovo: "Wolt / Glovo Delivery",
       cartQuote: "View Order Quote",
+      orderHistory: "Order History",
       requestQuote: "Commercial Offer",
       langSwitch: "ქართ"
     },
@@ -402,8 +420,8 @@ const translations = {
       notesPlh: "Preferred delivery time, packaging, invoice details, etc.",
       retailNotesPlh: "Preferred delivery time, entrance / floor...",
       selectedItems: "Selected Items in Order",
-      recommendedSetNote: "This is a recommended starter set — you can change quantities, remove items, or add any products you need.",
       emptyCart: "No products added yet. Add items from the catalog above or from the quick selector below.",
+      emptyCartWarning: "Please add at least one product to the quote first",
       thItem: "Product",
       thSpecs: "Specification",
       thPrice: "Unit Price",
@@ -465,7 +483,23 @@ const translations = {
       signVendor: "Authorized Signature (FantastiClean Georgia):",
       signBuyer: "Client Acceptance / Stamp & Signature:",
       printBtn: "Print / Save as PDF",
+      whatsappBtn: "Send to WhatsApp",
       closeBtn: "Close Window"
+    },
+    // Order History Modal
+    orderHistory: {
+      modalTitle: "Order History",
+      modalSubtitle: "Saved orders and commercial quotations",
+      emptyTitle: "Your order history is empty.",
+      savedToast: "Order saved to history",
+      deletedToast: "Order removed from history",
+      resendWhatsApp: "Resend to WhatsApp",
+      deleteBtn: "Delete",
+      totalLabel: "Total Amount:",
+      discountLabel: "Discount:",
+      retailBadge: "Retail",
+      b2bBadge: "B2B",
+      closeBtn: "Close"
     },
     // Flyer Modal
     flyerModal: {
@@ -518,7 +552,7 @@ const translations = {
       formError: "Failed to send message. Please try again or contact us by phone."
     },
     footer: {
-      about: "FantastiClean Georgia is a Georgian brand offering eco-friendly microfiber rolls and cleaning cloths. Spotless everyday cleanliness with zero harsh chemicals.",
+      about: "FantastiClean Georgia — an eco-friendly microfiber rolls and cloths brand in Georgia. Perfect cleanliness without chemicals. Authorized Official & Exclusive Distributor. FantastiClean & FantastiCar",
       companyLegal: "FantastiClean Georgia • Tbilisi, Georgia",
       quickLinks: "Quick Navigation",
       legal: "Legal Information",
