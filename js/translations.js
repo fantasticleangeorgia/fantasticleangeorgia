@@ -23,6 +23,7 @@ const translations = {
       contact: "კონტაქტი",
       orderWoltGlovo: "Wolt / Glovo მიტანა",
       cartQuote: "შეკვეთა / შეთავაზება",
+      orderHistory: "ჩემი შეკვეთები",
       requestQuote: "კომერციული შეთავაზება",
       langSwitch: "EN"
     },
@@ -139,8 +140,8 @@ const translations = {
       notesPlh: "სასურველი მიწოდების დრო, შეფუთვის ტიპი და ა.შ.",
       retailNotesPlh: "სასურველი მიწოდების დრო, სადარბაზო / სართული...",
       selectedItems: "შერჩეული პროდუქტები",
-      recommendedSetNote: "ეს არის რეკომენდებული ნაკრები — შეგიძლიათ შეცვალოთ რაოდენობა, წაშალოთ ან დაამატოთ სასურველი პროდუქტი.",
       emptyCart: "ჯერ არაფერი გაქვთ დამატებული. აირჩიეთ პროდუქტები კატალოგიდან ან ქვემოთ მოცემული სიიდან.",
+      emptyCartWarning: "გთხოვთ, ჯერ დაამატოთ პროდუქტი კალათაში",
       thItem: "პროდუქტი",
       thSpecs: "სპეციფიკაცია",
       thPrice: "ერთ. ფასი",
@@ -202,6 +203,22 @@ const translations = {
       signVendor: "მიმწოდებელი / უფლებამოსილი პირი:",
       signBuyer: "დამკვეთი / ხელმოწერა & ბეჭედი:",
       printBtn: "ბეჭდვა / PDF შენახვა",
+      whatsappBtn: "WhatsApp-ზე გაგზავნა",
+      closeBtn: "დახურვა"
+    },
+    // Order History Modal
+    orderHistory: {
+      modalTitle: "შეკვეთების ისტორია",
+      modalSubtitle: "შენახული შეკვეთები და კომერციული შეთავაზებები",
+      emptyTitle: "შეკვეთების ისტორია ცარიელია.",
+      savedToast: "შეკვეთა შენახულია ისტორიაში",
+      deletedToast: "შეკვეთა წაიშალა ისტორიიდან",
+      resendWhatsApp: "WhatsApp-ზე ხელახლა გაგზავნა",
+      deleteBtn: "წაშლა",
+      totalLabel: "ჯამური თანხა:",
+      discountLabel: "ფასდაკლება:",
+      retailBadge: "საცალო",
+      b2bBadge: "B2B",
       closeBtn: "დახურვა"
     },
     // Flyer Modal
@@ -286,6 +303,7 @@ const translations = {
       contact: "Contact",
       orderWoltGlovo: "Wolt / Glovo Delivery",
       cartQuote: "View Order Quote",
+      orderHistory: "Order History",
       requestQuote: "Commercial Offer",
       langSwitch: "ქართ"
     },
@@ -402,8 +420,8 @@ const translations = {
       notesPlh: "Preferred delivery time, packaging, invoice details, etc.",
       retailNotesPlh: "Preferred delivery time, entrance / floor...",
       selectedItems: "Selected Items in Order",
-      recommendedSetNote: "This is a recommended starter set — you can change quantities, remove items, or add any products you need.",
       emptyCart: "No products added yet. Add items from the catalog above or from the quick selector below.",
+      emptyCartWarning: "Please add at least one product to the quote first",
       thItem: "Product",
       thSpecs: "Specification",
       thPrice: "Unit Price",
@@ -465,7 +483,23 @@ const translations = {
       signVendor: "Authorized Signature (FantastiClean Georgia):",
       signBuyer: "Client Acceptance / Stamp & Signature:",
       printBtn: "Print / Save as PDF",
+      whatsappBtn: "Send to WhatsApp",
       closeBtn: "Close Window"
+    },
+    // Order History Modal
+    orderHistory: {
+      modalTitle: "Order History",
+      modalSubtitle: "Saved orders and commercial quotations",
+      emptyTitle: "Your order history is empty.",
+      savedToast: "Order saved to history",
+      deletedToast: "Order removed from history",
+      resendWhatsApp: "Resend to WhatsApp",
+      deleteBtn: "Delete",
+      totalLabel: "Total Amount:",
+      discountLabel: "Discount:",
+      retailBadge: "Retail",
+      b2bBadge: "B2B",
+      closeBtn: "Close"
     },
     // Flyer Modal
     flyerModal: {
