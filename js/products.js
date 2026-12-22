@@ -12,7 +12,7 @@ const productsData = [
     title_en: "36-Sheet Multi-Functional Microfiber Roll (Detailing & Dual-Sided)",
     subtitle_ge: "ორმხრივი ზედაპირი • 14.4 მეტრი • თითო ტილო უძლებს 80+ რეცხვას",
     subtitle_en: "Dual-sided weave • 14.4 meters • 80+ washes per sheet",
-    desc_ge: "ფანტასტიკლინის ოფიციალური დითეილინგ რულონი 36 პერფორირებული მიკროფიბრის ტილოთი (300 GSM). გამოირჩევა ორმხრივი სტრუქტურით (გრძელი და მოკლე ბოჭკო) და უნივერსალური გამოყენებით ავტომობილისა და ინტენსიური დასუფთავებისთვის. თითო ტილო უძლებს 80+ რეცხვას.",
+    desc_ge: "ფანტასტიკლინის ოფიციალური დითეილინგ რულონი 36 პერფორირებული მიკროფიბრას ტილოთი (300 GSM). გამოირჩევა ორმხრივი სტრუქტურით (გრძელი და მოკლე ბოჭკო) და უნივერსალური გამოყენებით ავტომობილისა და ინტენსიური დასუფთავებისთვის. თითო ტილო უძლებს 80+ რეცხვას.",
     desc_en: "FantastiClean's official auto detailing roll featuring 36 perforated XL 300 GSM microfiber sheets with dual-sided surface. Engineered for scratch-free car drying, polishing, and heavy-duty detailing. Each sheet endures 80+ washes.",
     price: 94.00,
     b2bWholesalePrice: 75.00,
@@ -270,7 +270,7 @@ const productsData = [
     title_en: "50-Sheet Multi-Functional Roll — Tan Zig-Zag Texture (50 Washes)",
     subtitle_ge: "რელიეფური ზიგზაგის ნაქსოვი • 30x40 სმ • 20 მეტრი • 50 რეცხვა",
     subtitle_en: "Zig-zag textured weave • 30x40 cm • 20 meters • 50 washes",
-    desc_ge: "50-ნაჭრიანი მრავალფუნქციური მიკროფიბრის რულონი გამორჩეული ზიგზაგისებრი რელიეფური ტექსტურითა და თბილი ბეჟი/ქვიშისფერი ტონით (სიგრძე 20 მეტრი). თითო ტილო უძლებს 50 რეცხვას და იდეალურია როგორც სამზარეულოს, ისე ოფისისა და ჰორეკა სივრცეებისთვის.",
+    desc_ge: "50-ნაჭრიანი მრავალფუნქციური მიკროფიბრას რულონი გამორჩეული ზიგზაგისებრი რელიეფური ტექსტურითა და თბილი ბეჟი/ქვიშისფერი ტონით (სიგრძე 20 მეტრი). თითო ტილო უძლებს 50 რეცხვას და იდეალურია როგორც სამზარეულოს, ისე ოფისისა და ჰორეკა სივრცეებისთვის.",
     desc_en: "Heavy-duty 50-sheet multi-purpose roll featuring a tactile zig-zag texture weave in warm Tan Beige (20 meters total length). Each 30x40 cm sheet endures 50 washes and effortlessly lifts grease, spills, and dust using only water.",
     price: 85.00,
     b2bWholesalePrice: 68.00,
@@ -356,7 +356,7 @@ const productsData = [
     title_en: "30-Sheet Kitchen Microfiber Roll (9 Meters)",
     subtitle_ge: "კომპაქტური & პრაქტიკული • 30x30 სმ • 50 რეცხვა",
     subtitle_en: "Compact & practical • 30x30 cm • 50 washes",
-    desc_ge: "ოპტიმალური ზომის 30-ნაჭრიანი მრავალჯერადი მიკროფიბრის რულონი ყოველდღიური გამოყენებისთვის. საუკეთესო არჩევანია სამზარეულოს ზედაპირების, მაგიდებისა და აბაზანის მოსავლელად. თითო ტილო უძლებს 50 რეცხვას.",
+    desc_ge: "ოპტიმალური ზომის 30-ნაჭრიანი მრავალჯერადი მიკროფიბრას რულონი ყოველდღიური გამოყენებისთვის. საუკეთესო არჩევანია სამზარეულოს ზედაპირების, მაგიდებისა და აბაზანის მოსავლელად. თითო ტილო უძლებს 50 რეცხვას.",
     desc_en: "Practical 30-sheet roll for daily domestic and office cleaning. Compact 9-meter roll that replaces dozens of disposable paper towel rolls. Each sheet endures 50 washes.",
     price: 37.00,
     b2bWholesalePrice: 29.50,
@@ -399,7 +399,7 @@ const productsData = [
     title_en: "15-Sheet Kitchen Microfiber Roll (4.5 Meters)",
     subtitle_ge: "საწყისი შეფუთვა • ვარდისფერი / ნაცრისფერი • 50 რეცხვა",
     subtitle_en: "Starter compact pack • Pink & Grey colorways • 50 washes",
-    desc_ge: "კომპაქტური 15-ნაჭრიანი რულონი მათთვის, ვისაც სურს პირველად გამოსცადოს ფანტასტიკლინის მრავალჯერადი მიკროფიბრის ტექნოლოგია. იდეალურია მანქანის სალონში შესანახად ან პატარა სამზარეულოსთვის. თითო ტილო უძლებს 50 რეცხვას.",
+    desc_ge: "კომპაქტური 15-ნაჭრიანი რულონი მათთვის, ვისაც სურს პირველად გამოსცადოს ფანტასტიკლინის მრავალჯერადი მიკროფიბრას ტექნოლოგია. იდეალურია მანქანის სალონში შესანახად ან პატარა სამზარეულოსთვის. თითო ტილო უძლებს 50 რეცხვას.",
     desc_en: "Compact 15-sheet starter roll. Perfect for trial use, vehicle glove compartments, or compact kitchen spaces. Available in Pink and Grey. Each sheet endures 50 washes.",
     price: 19.00,
     b2bWholesalePrice: 15.00,
@@ -442,7 +442,7 @@ const productsData = [
     title_en: "Universal Microfiber Cloth (50x80 cm / Floor & Heavy Surface)",
     subtitle_ge: "დიდი ზომა • ორმხრივი რელიეფური ზედაპირი • 3 ფერი",
     subtitle_en: "Extra-large 50x80 cm • Dual-sided ribbed weave • 3 colors",
-    desc_ge: "დიდი ზომის (50×80 სმ) უნივერსალური მიკროფიბრის ტილო იატაკის, დიდი მაგიდების, სამრეცხაოებისა და საწარმოო ზედაპირების გასაწმენდად. ორმხრივი რელიეფური ნაქსოვი იწოვს დიდი რაოდენობით წყალს და ადვილად აშორებს გამხმარ ლაქებს. ფერები: მწვანე, ლურჯი, ყვითელი.",
+    desc_ge: "დიდი ზომის (50×80 სმ) უნივერსალური მიკროფიბრას ტილო იატაკის, დიდი მაგიდების, სამრეცხაოებისა და საწარმოო ზედაპირების გასაწმენდად. ორმხრივი რელიეფური ნაქსოვი იწოვს დიდი რაოდენობით წყალს და ადვილად აშორებს გამხმარ ლაქებს. ფერები: მწვანე, ლურჯი, ყვითელი.",
     desc_en: "Extra-large 50x80 cm universal microfiber cloth designed for floors, mopping, large countertops, and commercial cleaning. Deep ribbed texture captures heavy dirt and high fluid volume. Colors: Green, Blue, Yellow.",
     price: 8.00,
     b2bWholesalePrice: 6.00,
@@ -465,10 +465,7 @@ const productsData = [
       color_en: "Green, Blue, Yellow"
     },
     features_ge: [
-      "ექსტრა დიდი ზომა 50x80 სმ — იდეალურია იატაკისა და დიდი ფართობებისთვის",
-      "ორმხრივი რელიეფური ზედაპირი",
-      "ფასი მხოლოდ 8 ლარი",
-      "ფერები: მწვანე, ლურჯი, ყვითელი"
+      "ექსტრა დიდი ზომა 50x80 სმ"
     ],
     features_en: [
       "Oversized 50x80 cm format — perfect for floor mopping and broad counters",

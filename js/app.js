@@ -397,7 +397,7 @@ function renderProducts() {
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
             <div class="text-xs font-semibold text-sky-600 uppercase tracking-wider mb-1">
-              ${product.category === 'rolls' ? (isEn ? 'Microfiber Rolls' : 'მიკროფიბრის რულონი') :
+              ${product.category === 'rolls' ? (isEn ? 'Microfiber Rolls' : 'მიკროფიბრას რულონი') :
                 product.category === 'car' ? (isEn ? 'Car Detailing Line' : 'ავტო დითეილინგი') :
                 product.category === 'glass' ? (isEn ? 'Glass & Mirror' : 'მინა და სარკე') :
                 product.category === 'b2b' ? (isEn ? 'B2B Wholesale' : 'B2B საბითუმო') :
