@@ -266,7 +266,7 @@ const productsData = [
     id: "fc-roll-50-tan",
     category: "rolls",
     secondaryCategory: "home",
-    title_ge: "50-ნაჭრიანი მრავალფუნქციური რულონი — მუქი ბეჟი ზიგზაგი (50 რეცხვა)",
+    title_ge: "50-ნაჭრიანი მრავალფუნქციური რულონი (50 რეცხვა)",
     title_en: "50-Sheet Multi-Functional Roll — Tan Zig-Zag Texture (50 Washes)",
     subtitle_ge: "რელიეფური ზიგზაგის ნაქსოვი • 30x40 სმ • 20 მეტრი • 50 რეცხვა",
     subtitle_en: "Zig-zag textured weave • 30x40 cm • 20 meters • 50 washes",

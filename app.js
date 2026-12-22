@@ -618,7 +618,7 @@ function syncClientModeUI() {
   const isRetail = state.clientType === 'retail';
   const dict = translations[state.lang].calculator;
   const setHidden = (id, hidden) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', hidden); };
-  ['client-name-wrapper', 'client-taxId-wrapper', 'calc-wholesale-banner', 'calc-discount-row', 'calc-official-billing-note'].forEach(id => setHidden(id, isRetail));
+  ['client-name-wrapper', 'client-taxId-wrapper', 'calc-wholesale-banner', 'calc-discount-row', 'calc-official-billing-note', 'calc-vat-row'].forEach(id => setHidden(id, isRetail));
   const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
   const setPlaceholder = (id, value) => { const el = document.getElementById(id); if (el) el.placeholder = value; };
   setText('calc-info-title', isRetail ? dict.retailInfoTitle : dict.companyInfoTitle);
@@ -1183,10 +1183,12 @@ function openPrintableOfferModal() {
               <span>-${discountAmount.toFixed(2)} ₾</span>
             </div>
           ` : ''}
+          ${state.clientType === 'b2b' ? `
           <div class="flex justify-between text-slate-500 text-[11px]">
             <span>${dict.vatLabel}</span>
             <span>${vatAmount.toFixed(2)} ₾</span>
           </div>
+          ` : ''}
           <div class="flex justify-between text-sm sm:text-base font-black text-slate-900 pt-2 border-t-2 border-slate-900">
             <span>${dict.grandTotalLabel}</span>
             <span class="text-sky-700">${finalTotal.toFixed(2)} ₾</span>
