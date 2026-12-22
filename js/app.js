@@ -985,7 +985,7 @@ function formatOrderMessageText(order, lang) {
 
 function sendOrderToFormspree(order) {
   const contactForm = document.getElementById('contact-form');
-  const endpoint = (contactForm && contactForm.getAttribute('action')) || 'https://formspree.io/f/YOUR_FORM_ID';
+  const endpoint = (contactForm && contactForm.getAttribute('action')) || 'https://formspree.io/f/mwlbwpwv';
 
   const formData = new FormData();
   formData.append('_subject', `FantastiClean Order ${order.quoteNumber}`);
