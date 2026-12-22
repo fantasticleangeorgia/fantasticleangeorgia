@@ -114,10 +114,18 @@
         <!-- Cart / Quote Button with live counter -->
         <a href="#calculator" class="relative flex items-center justify-center p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all" data-i18n-title="nav.cartQuote" title="შეკვეთა / შეთავაზება">
           <i class="fa-solid fa-file-invoice-dollar text-base text-slate-800"></i>
-          <span id="nav-cart-count" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-brand-500 text-white text-[11px] font-extrabold flex items-center justify-center shadow-md">
+          <span id="nav-cart-count" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-brand-500 text-white text-[11px] font-extrabold flex items-center justify-center shadow-md">
             0
           </span>
         </a>
+
+        <!-- Order History Button (Glovo-style quick history) -->
+        <button type="button" id="nav-history-btn" onclick="openOrderHistoryModal()" class="relative flex items-center justify-center p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer" data-i18n-title="nav.orderHistory" title="ჩემი შეკვეთები">
+          <i class="fa-solid fa-clock-rotate-left text-base text-slate-800"></i>
+          <span id="nav-history-count" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold flex items-center justify-center shadow-md">
+            0
+          </span>
+        </button>
 
         <!-- Mobile Hamburger Button -->
         <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
@@ -145,6 +153,13 @@
             <a href="#calculator" class="mobile-nav-link hover:text-brand-600 py-1" data-i18n="nav.b2bOffer">B2B შეთავაზება</a>
             <a href="#benefits" class="mobile-nav-link hover:text-brand-600 py-1" data-i18n="nav.benefits">უპირატესობები</a>
             <a href="#contact" class="mobile-nav-link hover:text-brand-600 py-1" data-i18n="nav.contact">კონტაქტი</a>
+            <button type="button" id="mobile-history-btn" onclick="openOrderHistoryModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="flex items-center justify-between text-left hover:text-brand-600 py-1 text-base font-bold text-slate-700 cursor-pointer">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-emerald-600 text-sm"></i>
+                <span data-i18n="nav.orderHistory">ჩემი შეკვეთები</span>
+              </span>
+              <span id="mobile-nav-history-count" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">0</span>
+            </button>
           </nav>
         </div>
 
@@ -434,17 +449,12 @@
 
           <!-- Items in Order Table Container -->
           <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-            <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
-                  <i class="fa-solid fa-list-check text-sky-500"></i>
-                  <span data-i18n="calculator.selectedItems">შერჩეული პროდუქტები</span>
-                </h3>
-                <p class="text-xs text-slate-500 mt-1" data-i18n="calculator.recommendedSetNote">
-                  ეს არის რეკომენდებული ნაკრები — შეგიძლიათ შეცვალოთ რაოდენობა, წაშალოთ ან დაამატოთ სასურველი პროდუქტი.
-                </p>
-              </div>
-              <span id="calc-total-units" class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-2">
+              <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-sky-500"></i>
+                <span data-i18n="calculator.selectedItems">შერჩეული პროდუქტები</span>
+              </h3>
+              <span id="calc-total-units" class="shrink-0 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold">
                 0 სახეობა / 0 ცალი
               </span>
             </div>
@@ -926,6 +936,32 @@
         <button type="button" onclick="closeFlyerModal()" class="py-2.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors" data-i18n="flyerModal.close">
           დახურვა
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 4: ORDER HISTORY MODAL (GLOVO STYLE)
+       ========================================== -->
+  <div id="order-history-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 overflow-y-auto items-start justify-center p-4 sm:p-6">
+    <div id="order-history-modal-content" class="relative bg-white rounded-3xl p-5 sm:p-7 max-w-2xl w-full mx-auto my-auto shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
+            <i class="fa-solid fa-clock-rotate-left text-base"></i>
+          </div>
+          <div>
+            <h4 class="font-black text-slate-900 text-base" data-i18n="orderHistory.modalTitle">შეკვეთების ისტორია</h4>
+            <p class="text-xs text-slate-500" data-i18n="orderHistory.modalSubtitle">შენახული შეკვეთები და კომერციული შეთავაზებები</p>
+          </div>
+        </div>
+        <button type="button" id="close-history-modal-btn" onclick="closeOrderHistoryModal()" aria-label="Close" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-red-500 hover:text-white text-slate-600 flex items-center justify-center transition-all cursor-pointer">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <div id="order-history-list" class="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
+        <!-- Rendered dynamically by js/app.js -->
       </div>
     </div>
   </div>
