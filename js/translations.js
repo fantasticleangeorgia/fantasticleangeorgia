@@ -272,7 +272,7 @@ const translations = {
       formError: "შეტყობინების გაგზავნა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან ან დაგვიკავშირდეთ ტელეფონით."
     },
     footer: {
-      about: "ფანტასტიკლინ ჯორჯია — ეკომეგობრული მიკროფიბრას რულონებისა და ტილოების ბრენდი საქართველოში. იდეალური სისუფთავე ქიმიის გარეშე.",
+      about: "ფანტასტიკლინ ჯორჯია — ეკომეგობრული მიკროფიბრას რულონებისა და ტილოების ბრენდი საქართველოში. იდეალური სისუფთავე ქიმიის გარეშე. ოფიციალური ავტორიზებული და ექსკლუზიური დისტრიბუტორი. FantastiClean & FantastiCar.",
       companyLegal: "ფანტასტიკლინ ჯორჯია • თბილისი, საქართველო",
       quickLinks: "სწრაფი ბმულები",
       legal: "სამართლებრივი ინფორმაცია",
@@ -552,7 +552,7 @@ const translations = {
       formError: "Failed to send message. Please try again or contact us by phone."
     },
     footer: {
-      about: "FantastiClean Georgia is a Georgian brand offering eco-friendly microfiber rolls and cleaning cloths. Spotless everyday cleanliness with zero harsh chemicals.",
+      about: "FantastiClean Georgia — an eco-friendly microfiber rolls and cloths brand in Georgia. Perfect cleanliness without chemicals. Authorized Official & Exclusive Distributor. FantastiClean & FantastiCar",
       companyLegal: "FantastiClean Georgia • Tbilisi, Georgia",
       quickLinks: "Quick Navigation",
       legal: "Legal Information",
