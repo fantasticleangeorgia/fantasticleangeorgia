@@ -435,21 +435,21 @@ const productsData = [
     ]
   },
   {
-    id: "fc-cloth-floor-large",
+    id: "fc-cloth-floor-blue",
     category: "home",
     secondaryCategory: "b2b",
-    title_ge: "უნივერსალური ტილო (50×80 სმ / იატაკისა და ზედაპირებისთვის)",
-    title_en: "Universal Microfiber Cloth (50x80 cm / Floor & Heavy Surface)",
-    subtitle_ge: "დიდი ზომა • ორმხრივი რელიეფური ზედაპირი • 3 ფერი",
-    subtitle_en: "Extra-large 50x80 cm • Dual-sided ribbed weave • 3 colors",
-    desc_ge: "დიდი ზომის (50×80 სმ) უნივერსალური მიკროფიბრას ტილო იატაკის, დიდი მაგიდების, სამრეცხაოებისა და საწარმოო ზედაპირების გასაწმენდად. ორმხრივი რელიეფური ნაქსოვი იწოვს დიდი რაოდენობით წყალს და ადვილად აშორებს გამხმარ ლაქებს. ფერები: მწვანე, ლურჯი, ყვითელი.",
-    desc_en: "Extra-large 50x80 cm universal microfiber cloth designed for floors, mopping, large countertops, and commercial cleaning. Deep ribbed texture captures heavy dirt and high fluid volume. Colors: Green, Blue, Yellow.",
+    title_ge: "უნივერსალური ტილო (50×80 სმ / იატაკისა და ზედაპირებისთვის) — ლურჯი",
+    title_en: "Universal Microfiber Cloth (50x80 cm / Floor & Heavy Surface) — Blue",
+    subtitle_ge: "დიდი ზომა • ორმხრივი რელიეფური ზედაპირი • ლურჯი",
+    subtitle_en: "Extra-large 50x80 cm • Dual-sided ribbed weave • Blue",
+    desc_ge: "დიდი ზომის (50×80 სმ) უნივერსალური მიკროფიბრას ტილო იატაკის, დიდი მაგიდების, სამრეცხაოებისა და საწარმოო ზედაპირების გასაწმენდად. ორმხრივი რელიეფური ნაქსოვი იწოვს დიდი რაოდენობით წყალს და ადვილად აშორებს გამხმარ ლაქებს. ფერი: ლურჯი.",
+    desc_en: "Extra-large 50x80 cm universal microfiber cloth designed for floors, mopping, large countertops, and commercial cleaning. Deep ribbed texture captures heavy dirt and high fluid volume. Color: Blue.",
     price: 8.00,
     b2bWholesalePrice: 6.00,
     badge_ge: "დიდი ზომა 50x80 სმ • 8 ₾",
     badge_en: "Extra Large 50x80 cm • 8 GEL",
-    badgeColor: "bg-emerald-500",
-    image: "assets/products/cloth-universal-floor.jpg",
+    badgeColor: "bg-blue-600",
+    image: "assets/products/cloth-floor-blue.png",
     specs: {
       sheets: "1 ცალი (დიდი ფორმატი 50x80 სმ)",
       sheets_en: "1 Large Piece (50x80 cm)",
@@ -461,17 +461,51 @@ const productsData = [
       durability_en: "100+ machine washes",
       washing: "რეცხვა 40°-მდე ან ხელით",
       washing_en: "Wash up to 40°C or by hand",
-      color: "მწვანე, ლურჯი, ყვითელი",
-      color_en: "Green, Blue, Yellow"
+      color: "ლურჯი",
+      color_en: "Blue"
     },
     features_ge: [
       "ექსტრა დიდი ზომა 50x80 სმ"
     ],
     features_en: [
-      "Oversized 50x80 cm format — perfect for floor mopping and broad counters",
-      "Double-sided textured surface",
-      "Priced at only 8 GEL per cloth",
-      "3 bright colors for clean separation: Green, Blue, Yellow"
+      "Extra-large 50x80 cm"
+    ]
+  },
+  {
+    id: "fc-cloth-floor-green",
+    category: "home",
+    secondaryCategory: "b2b",
+    title_ge: "უნივერსალური ტილო (50×80 სმ / იატაკისა და ზედაპირებისთვის) — მწვანე",
+    title_en: "Universal Microfiber Cloth (50x80 cm / Floor & Heavy Surface) — Green",
+    subtitle_ge: "დიდი ზომა • ორმხრივი რელიეფური ზედაპირი • მწვანე",
+    subtitle_en: "Extra-large 50x80 cm • Dual-sided ribbed weave • Green",
+    desc_ge: "დიდი ზომის (50×80 სმ) უნივერსალური მიკროფიბრას ტილო იატაკის, დიდი მაგიდების, სამრეცხაოებისა და საწარმოო ზედაპირების გასაწმენდად. ორმხრივი რელიეფური ნაქსოვი იწოვს დიდი რაოდენობით წყალს და ადვილად აშორებს გამხმარ ლაქებს. ფერი: მწვანე.",
+    desc_en: "Extra-large 50x80 cm universal microfiber cloth designed for floors, mopping, large countertops, and commercial cleaning. Deep ribbed texture captures heavy dirt and high fluid volume. Color: Green.",
+    price: 8.00,
+    b2bWholesalePrice: 6.00,
+    badge_ge: "დიდი ზომა 50x80 სმ • 8 ₾",
+    badge_en: "Extra Large 50x80 cm • 8 GEL",
+    badgeColor: "bg-emerald-500",
+    image: "assets/products/cloth-floor-green.png",
+    specs: {
+      sheets: "1 ცალი (დიდი ფორმატი 50x80 სმ)",
+      sheets_en: "1 Large Piece (50x80 cm)",
+      dimensions: "50 x 80 სმ (დიდი ზომა)",
+      dimensions_en: "50 x 80 cm (Extra Large)",
+      structure: "ორმხრივი რელიეფური ნაქსოვი",
+      structure_en: "Dual-sided ribbed weave",
+      durability: "100+ მანქანური რეცხვა",
+      durability_en: "100+ machine washes",
+      washing: "რეცხვა 40°-მდე ან ხელით",
+      washing_en: "Wash up to 40°C or by hand",
+      color: "მწვანე",
+      color_en: "Green"
+    },
+    features_ge: [
+      "ექსტრა დიდი ზომა 50x80 სმ"
+    ],
+    features_en: [
+      "Extra-large 50x80 cm"
     ]
   }
 ];
