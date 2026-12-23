@@ -11,15 +11,7 @@ const state = {
   clientType: 'b2b', // 'retail' or 'b2b'
   cart: [],
   retailClientData: { name: '', taxId: '', person: '', phone: '', email: '', address: '', notes: '' },
-  b2bClientData: {
-    name: 'შპს "პრემიუმ ავტო გრუპი"',
-    taxId: '405123987',
-    person: 'გიორგი მაისურაძე',
-    phone: '+995 599 12 34 56',
-    email: 'info@premiumauto.ge',
-    address: 'თბილისი, ა. ბელიაშვილის ქ. 45',
-    notes: 'გთხოვთ მოგვაწოდოთ დღგ-ის ანგარიშ-ფაქტურა'
-  },
+  b2bClientData: { name: '', taxId: '', person: '', phone: '', email: '', address: '', notes: '' },
   quoteNumber: 'FC-' + Math.floor(1000 + Math.random() * 9000),
   activeOfferQuoteNumber: null,
   quoteDate: new Date().toLocaleDateString('ka-GE')
@@ -620,12 +612,9 @@ function syncClientModeUI() {
   const setHidden = (id, hidden) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', hidden); };
   ['client-name-wrapper', 'client-taxId-wrapper', 'calc-wholesale-banner', 'calc-discount-row', 'calc-official-billing-note', 'calc-vat-row'].forEach(id => setHidden(id, isRetail));
   const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
-  const setPlaceholder = (id, value) => { const el = document.getElementById(id); if (el) el.placeholder = value; };
   setText('calc-info-title', isRetail ? dict.retailInfoTitle : dict.companyInfoTitle);
   setText('client-person-label', isRetail ? dict.retailFullName : dict.contactPerson);
   setText('client-email-label', isRetail ? dict.retailEmail : dict.email);
-  setPlaceholder('client-email', isRetail ? dict.retailEmailPlh : dict.emailPlh);
-  setPlaceholder('client-notes', isRetail ? dict.retailNotesPlh : dict.notesPlh);
   const retailBtn = document.getElementById('btn-client-retail');
   const b2bBtn = document.getElementById('btn-client-b2b');
   if (retailBtn && b2bBtn) {
