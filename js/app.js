@@ -610,7 +610,7 @@ function syncClientModeUI() {
   const isRetail = state.clientType === 'retail';
   const dict = translations[state.lang].calculator;
   const setHidden = (id, hidden) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', hidden); };
-  ['client-name-wrapper', 'client-taxId-wrapper', 'calc-wholesale-banner', 'calc-discount-row', 'calc-official-billing-note', 'calc-vat-row'].forEach(id => setHidden(id, isRetail));
+  ['client-name-wrapper', 'client-taxId-wrapper', 'calc-discount-row', 'calc-official-billing-note', 'calc-vat-row'].forEach(id => setHidden(id, isRetail));
   const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
   setText('calc-info-title', isRetail ? dict.retailInfoTitle : dict.companyInfoTitle);
   setText('client-person-label', isRetail ? dict.retailFullName : dict.contactPerson);
