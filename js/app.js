@@ -137,7 +137,7 @@ function applyTranslations() {
     selector.innerHTML = `
       <option value="">${state.lang === 'en' ? '-- Select a product to add --' : '-- აირჩიეთ პროდუქტი დასამატებლად --'}</option>
       ${productsData.map(p => `
-        <option value="${p.id}">${state.lang === 'en' ? p.title_en : p.title_ge} (${p.price.toFixed(2)} ₾)</option>
+        <option value="${p.id}">${state.lang === 'en' ? p.title_en : p.title_ge} (${getUnitPrice(p).toFixed(2)} ₾)</option>
       `).join('')}
     `;
   }
@@ -145,6 +145,22 @@ function applyTranslations() {
 
 function getNestedValue(obj, path) {
   return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+}
+
+function getUnitPrice(product) {
+  return state.clientType === 'b2b' ? (product.b2bWholesalePrice ?? product.price) : product.price;
+}
+
+function refreshCalculatorPriceOptions() {
+  const selector = document.getElementById('calc-add-product-select');
+  if (!selector) return;
+  Array.from(selector.options).forEach(option => {
+    const product = productsData.find(p => p.id === option.value);
+    if (product) {
+      const title = state.lang === 'en' ? product.title_en : product.title_ge;
+      option.textContent = `${title} (${getUnitPrice(product).toFixed(2)} ₾)`;
+    }
+  });
 }
 
 // ==========================================
@@ -431,13 +447,13 @@ function renderProducts() {
               <div>
                 <span class="text-xs text-slate-400 font-medium">${isEn ? 'Price' : 'ფასი'}:</span>
                 <div class="flex items-baseline gap-1">
-                  <span class="text-2xl font-black text-slate-900">${product.price.toFixed(2)}</span>
+                  <span class="text-2xl font-black text-slate-900">${getUnitPrice(product).toFixed(2)}</span>
                   <span class="text-sm font-bold text-sky-600">₾</span>
                 </div>
               </div>
               <div class="text-right">
                 <span class="text-[11px] text-emerald-600 font-medium block">
-                  ${isEn ? 'B2B from ₾' + product.b2bWholesalePrice.toFixed(2) : 'B2B საბითუმო: ₾' + product.b2bWholesalePrice.toFixed(2)}
+                  ${state.clientType === 'b2b' ? (isEn ? 'B2B price' : 'B2B ფასი') : (isEn ? 'Retail price' : 'საცალო ფასი')}
                 </span>
                 <span class="text-[11px] text-slate-400">
                   <i class="fa-solid fa-circle-check text-emerald-500 mr-0.5"></i> ${isEn ? 'In Stock' : 'მარაგშია'}
@@ -546,7 +562,7 @@ function setupCalculator() {
     selector.innerHTML = `
       <option value="">${state.lang === 'en' ? '-- Select a product to add --' : '-- აირჩიეთ პროდუქტი დასამატებლად --'}</option>
       ${productsData.map(p => `
-        <option value="${p.id}">${state.lang === 'en' ? p.title_en : p.title_ge} (${p.price.toFixed(2)} ₾)</option>
+        <option value="${p.id}">${state.lang === 'en' ? p.title_en : p.title_ge} (${getUnitPrice(p).toFixed(2)} ₾)</option>
       `).join('')}
     `;
   }
@@ -603,6 +619,8 @@ function setClientType(type) {
   });
   state.clientType = type;
   syncClientModeUI();
+  renderProducts();
+  refreshCalculatorPriceOptions();
   updateCalculatorUI();
 }
 
@@ -647,11 +665,8 @@ function bindClientInputs() {
   });
 }
 
-function getB2BDiscountRate(totalPieces) {
-  if (state.clientType !== 'b2b') return 0;
-  if (totalPieces >= 200) return 0.20;
-  if (totalPieces >= 100) return 0.15;
-  if (totalPieces >= 50) return 0.10;
+// B2B unit prices already include the quoted discount. Do not stack volume discounts.
+function getB2BDiscountRate() {
   return 0;
 }
 
@@ -675,7 +690,7 @@ function updateCalculatorUI() {
       if (!prod) return '';
 
       const title = isEn ? prod.title_en : prod.title_ge;
-      const unitPrice = prod.price;
+      const unitPrice = getUnitPrice(prod);
       const lineTotal = unitPrice * item.qty;
 
       return `
@@ -719,7 +734,7 @@ function updateCalculatorUI() {
   state.cart.forEach(item => {
     const prod = productsData.find(p => p.id === item.id);
     if (prod) {
-      subtotal += prod.price * item.qty;
+      subtotal += getUnitPrice(prod) * item.qty;
       totalPieces += item.qty;
     }
   });
@@ -884,7 +899,7 @@ function buildOrderSnapshot(quoteNum) {
   state.cart.forEach(item => {
     const prod = productsData.find(p => p.id === item.id);
     if (prod) {
-      const lineTotal = prod.price * item.qty;
+      const lineTotal = getUnitPrice(prod) * item.qty;
       subtotal += lineTotal;
       totalPieces += item.qty;
       items.push({
@@ -892,7 +907,7 @@ function buildOrderSnapshot(quoteNum) {
         title_ge: prod.title_ge,
         title_en: prod.title_en,
         qty: item.qty,
-        unitPrice: Number(prod.price.toFixed(2)),
+        unitPrice: Number(getUnitPrice(prod).toFixed(2)),
         lineTotal: Number(lineTotal.toFixed(2))
       });
     }
@@ -1140,7 +1155,7 @@ function openPrintableOfferModal() {
               if (!prod) return '';
               const title = isEn ? prod.title_en : prod.title_ge;
               const specs = `${isEn ? (prod.specs.sheets_en || prod.specs.gsm) : (prod.specs.sheets || prod.specs.gsm)} • ${isEn ? prod.specs.dimensions_en : prod.specs.dimensions}`;
-              const lineTotal = prod.price * item.qty;
+              const lineTotal = getUnitPrice(prod) * item.qty;
               return `
                 <tr class="hover:bg-slate-50">
                   <td class="py-3 px-3 font-bold text-slate-500">${index + 1}</td>
@@ -1150,7 +1165,7 @@ function openPrintableOfferModal() {
                   </td>
                   <td class="py-3 px-3 text-center text-slate-600">${isEn ? 'pcs' : 'ცალი'}</td>
                   <td class="py-3 px-3 text-center font-bold text-slate-800">${item.qty}</td>
-                  <td class="py-3 px-3 text-right text-slate-700">${prod.price.toFixed(2)}</td>
+                  <td class="py-3 px-3 text-right text-slate-700">${getUnitPrice(prod).toFixed(2)}</td>
                   <td class="py-3 px-3 text-right font-bold text-slate-900">${lineTotal.toFixed(2)}</td>
                 </tr>
               `;
@@ -1388,7 +1403,7 @@ function copyOrderToClipboard() {
     const prod = productsData.find(p => p.id === item.id);
     if (prod) {
       const title = isEn ? prod.title_en : prod.title_ge;
-      const line = prod.price * item.qty;
+      const line = getUnitPrice(prod) * item.qty;
       subtotal += line;
       totalPieces += item.qty;
       text += `${idx + 1}. ${title} (x${item.qty}) = ${line.toFixed(2)} ${isEn ? 'GEL' : '₾'}\n`;
@@ -1510,8 +1525,8 @@ function openProductQuickView(productId) {
         <!-- Add to Order Bar -->
         <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-100">
           <div>
-            <span class="text-xs text-slate-400 block">${isEn ? 'Retail Price' : 'საცალო ფასი'}</span>
-            <span class="text-2xl font-black text-slate-900">${prod.price.toFixed(2)} <span class="text-sky-600 text-sm font-bold">₾</span></span>
+            <span class="text-xs text-slate-400 block">${state.clientType === 'b2b' ? (isEn ? 'B2B Price' : 'B2B ფასი') : (isEn ? 'Retail Price' : 'საცალო ფასი')}</span>
+            <span class="text-2xl font-black text-slate-900">${getUnitPrice(prod).toFixed(2)} <span class="text-sky-600 text-sm font-bold">₾</span></span>
           </div>
           <button type="button" onclick="addProductFromCatalog('${prod.id}'); closeProductQuickView();" class="py-3 px-6 bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-sky-500/25 flex items-center gap-2 transition-all">
             <i class="fa-solid fa-cart-plus"></i>
